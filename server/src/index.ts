@@ -10,7 +10,10 @@ const config = loadConfig();
 const db = createPool(config.DATABASE_URL);
 await migrate(db);
 
-const webDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../web/dist");
+const webDist = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../../web/dist",
+);
 const app = createApp({
   db,
   provider: createProvider(config),
@@ -19,7 +22,9 @@ const app = createApp({
 });
 
 const server = app.listen(config.PORT, () => {
-  console.log(`[logidoc] API em http://localhost:${config.PORT} (IA: ${config.AI_PROVIDER})`);
+  console.log(
+    `[logidoc] API em http://localhost:${config.PORT} (IA: ${config.AI_PROVIDER})`,
+  );
 });
 
 // Encerramento limpo (Railway/Docker enviam SIGTERM no deploy)

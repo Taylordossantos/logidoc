@@ -2,13 +2,19 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { GeminiProvider } from "../src/ai/gemini.js";
 import { AiProviderError } from "../src/ai/types.js";
 
-const input = { buffer: Buffer.from("%PDF-fake"), mimeType: "application/pdf", fileName: "nf.pdf" };
+const input = {
+  buffer: Buffer.from("%PDF-fake"),
+  mimeType: "application/pdf",
+  fileName: "nf.pdf",
+};
 
 function geminiResponse(text: string, status = 200) {
   const body =
     status === 200
       ? {
-          candidates: [{ content: { role: "model", parts: [{ text }] }, finishReason: "STOP" }],
+          candidates: [
+            { content: { role: "model", parts: [{ text }] }, finishReason: "STOP" },
+          ],
           usageMetadata: { promptTokenCount: 1500, candidatesTokenCount: 420 },
           modelVersion: "gemini-test-001",
         }
@@ -48,11 +54,9 @@ describe("GeminiProvider", () => {
       temperature: 0,
       responseMimeType: "application/json",
     });
-    expect(body.generationConfig.responseJsonSchema.properties.tipoDocumento.enum).toEqual([
-      "danfe",
-      "cte",
-      "desconhecido",
-    ]);
+    expect(
+      body.generationConfig.responseJsonSchema.properties.tipoDocumento.enum,
+    ).toEqual(["danfe", "cte", "desconhecido"]);
     expect(body.systemInstruction.parts[0].text).toContain("documentos fiscais");
   });
 
@@ -84,7 +88,10 @@ describe("GeminiProvider", () => {
   });
 
   it("falha com mensagem clara quando o JSON vem quebrado", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => geminiResponse("{tipo: danfe")));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => geminiResponse("{tipo: danfe")),
+    );
     const provider = new GeminiProvider({ apiKey: "k", model: "m", retries: 0 });
     await expect(provider.extract(input)).rejects.toThrow(AiProviderError);
     await expect(provider.extract(input)).rejects.toThrow("JSON inválido");

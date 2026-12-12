@@ -44,7 +44,8 @@ describe("isValidCpf", () => {
 
 describe("chave de acesso", () => {
   // 31 (MG) | 2603 | CNPJ | 55 | série 001 | nº 000012345 | tpEmis 1 | código 12345678
-  const base = "31" + "2603" + "11222333000181" + "55" + "001" + "000012345" + "1" + "12345678";
+  const base =
+    "31" + "2603" + "11222333000181" + "55" + "001" + "000012345" + "1" + "12345678";
   const chave = base + chaveAcessoDigit(base);
 
   it("gera e valida o dígito verificador", () => {

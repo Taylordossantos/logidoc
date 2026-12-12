@@ -1,7 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { ExtractionSchema, type Danfe, type Cte } from "../src/extraction/schemas.js";
-import { validateExtraction, validateDanfe, validateCte } from "../src/validation/rules.js";
+import {
+  validateExtraction,
+  validateDanfe,
+  validateCte,
+} from "../src/validation/rules.js";
 
 const load = (name: string) =>
   ExtractionSchema.parse(JSON.parse(readFileSync(`samples/${name}.json`, "utf8")));
@@ -23,7 +27,10 @@ describe("validateDanfe", () => {
 
   it("detecta chave de acesso com dígito trocado", () => {
     const d = clone(base);
-    d.chaveAcesso = d.chaveAcesso!.replace(/^(.{30})(\d)/, (_, a, b) => a + ((+b + 1) % 10));
+    d.chaveAcesso = d.chaveAcesso!.replace(
+      /^(.{30})(\d)/,
+      (_, a, b) => a + ((+b + 1) % 10),
+    );
     const issues = validateDanfe(d, today);
     expect(issues).toContainEqual(
       expect.objectContaining({ campo: "chaveAcesso", severidade: "erro" }),
@@ -41,7 +48,10 @@ describe("validateDanfe", () => {
     d.emitente!.cnpj = "11222333000181"; // válido, mas não é o da chave
     const issues = validateDanfe(d, today);
     expect(issues).toContainEqual(
-      expect.objectContaining({ campo: "emitente.cnpj", mensagem: expect.stringContaining("chave") }),
+      expect.objectContaining({
+        campo: "emitente.cnpj",
+        mensagem: expect.stringContaining("chave"),
+      }),
     );
   });
 
@@ -96,7 +106,9 @@ describe("validateDanfe", () => {
 
   it("avisa sobre data de emissão no futuro", () => {
     const d = clone(base);
-    expect(campos(validateDanfe(d, new Date("2026-11-01T12:00:00Z")))).toContain("dataEmissao");
+    expect(campos(validateDanfe(d, new Date("2026-11-01T12:00:00Z")))).toContain(
+      "dataEmissao",
+    );
   });
 });
 
@@ -107,7 +119,10 @@ describe("validateCte", () => {
     const c = clone(base);
     c.chaveAcesso = (load("danfe-01").danfe as Danfe).chaveAcesso;
     expect(validateCte(c, today)).toContainEqual(
-      expect.objectContaining({ campo: "chaveAcesso", mensagem: expect.stringContaining("modelo 55") }),
+      expect.objectContaining({
+        campo: "chaveAcesso",
+        mensagem: expect.stringContaining("modelo 55"),
+      }),
     );
   });
 
@@ -127,7 +142,11 @@ describe("validateCte", () => {
 
 describe("validateExtraction", () => {
   it("marca documento desconhecido para revisão", () => {
-    const r = validateExtraction({ tipoDocumento: "desconhecido", danfe: null, cte: null });
+    const r = validateExtraction({
+      tipoDocumento: "desconhecido",
+      danfe: null,
+      cte: null,
+    });
     expect(r.needsReview).toBe(true);
     expect(r.data).toBeNull();
   });

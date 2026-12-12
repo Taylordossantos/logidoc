@@ -5,7 +5,10 @@ import type { AiProvider } from "./types.js";
 
 export function createProvider(config: Config): AiProvider {
   if (config.AI_PROVIDER === "mock") return new MockProvider();
-  return new GeminiProvider({ apiKey: config.GEMINI_API_KEY!, model: config.GEMINI_MODEL });
+  return new GeminiProvider({
+    apiKey: config.GEMINI_API_KEY!,
+    model: config.GEMINI_MODEL,
+  });
 }
 
 export * from "./types.js";

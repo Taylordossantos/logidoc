@@ -35,7 +35,11 @@ export function createDocumentService(repo: DocumentRepository, provider: AiProv
     const started = performance.now();
     let result;
     try {
-      result = await provider.extract({ buffer, mimeType: doc.mimeType, fileName: doc.fileName });
+      result = await provider.extract({
+        buffer,
+        mimeType: doc.mimeType,
+        fileName: doc.fileName,
+      });
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       await repo.logExtraction(doc.id, {
@@ -45,7 +49,10 @@ export function createDocumentService(repo: DocumentRepository, provider: AiProv
         success: false,
         error: message,
       });
-      return (await repo.saveResult(doc.id, { status: "erro", error: `Falha na IA: ${message}` }))!;
+      return (await repo.saveResult(doc.id, {
+        status: "erro",
+        error: `Falha na IA: ${message}`,
+      }))!;
     }
 
     const latencyMs = Math.round(performance.now() - started);
@@ -85,7 +92,8 @@ export function createDocumentService(repo: DocumentRepository, provider: AiProv
     data: unknown,
   ) {
     const parsed = schema.safeParse(data);
-    if (!parsed.success) throw new InvalidInputError("Dados inválidos", parsed.error.issues);
+    if (!parsed.success)
+      throw new InvalidInputError("Dados inválidos", parsed.error.issues);
     const issues = validate(parsed.data);
     const hasErrors = issues.some((i) => i.severidade === "erro");
     return (await repo.saveResult(id, {

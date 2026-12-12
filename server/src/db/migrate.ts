@@ -3,7 +3,10 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import type { Db } from "./pool.js";
 
-const MIGRATIONS_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "migrations");
+const MIGRATIONS_DIR = path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "migrations",
+);
 
 /**
  * Aplica, em ordem, os arquivos .sql ainda não registrados em schema_migrations.
@@ -32,7 +35,9 @@ export async function migrate(db: Db, log: (msg: string) => void = console.log) 
       log(`[migrate] aplicada ${file}`);
     } catch (err) {
       await client.query("ROLLBACK");
-      throw new Error(`Falha na migration ${file}: ${(err as Error).message}`);
+      throw new Error(`Falha na migration ${file}: ${(err as Error).message}`, {
+        cause: err,
+      });
     } finally {
       client.release();
     }

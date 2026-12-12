@@ -118,7 +118,12 @@ function checkChave(
   }
 }
 
-function checkDate(report: IssueSink, campo: string, value: string | null | undefined, today: Date) {
+function checkDate(
+  report: IssueSink,
+  campo: string,
+  value: string | null | undefined,
+  today: Date,
+) {
   if (!value) return;
   const date = new Date(`${value}T12:00:00Z`);
   if (Number.isNaN(date.getTime())) {
@@ -136,7 +141,12 @@ function checkDocumento(
 ) {
   if (!value) return;
   const ok = tipo === "cnpj" ? isValidCnpj(value) : isValidCpfOrCnpj(value);
-  if (!ok) report(campo, "erro", `${tipo === "cnpj" ? "CNPJ" : "CPF/CNPJ"} inválido (dígito verificador não confere)`);
+  if (!ok)
+    report(
+      campo,
+      "erro",
+      `${tipo === "cnpj" ? "CNPJ" : "CPF/CNPJ"} inválido (dígito verificador não confere)`,
+    );
 }
 
 export function validateDanfe(d: Danfe, today = new Date()): Issue[] {
@@ -158,7 +168,12 @@ export function validateDanfe(d: Danfe, today = new Date()): Issue[] {
   checkDate(report, "dataEmissao", d.dataEmissao, today);
   checkDocumento(report, "emitente.cnpj", d.emitente?.cnpj, "cnpj");
   checkDocumento(report, "destinatario.cpfCnpj", d.destinatario?.cpfCnpj, "cpfCnpj");
-  checkDocumento(report, "transporte.cnpjTransportadora", d.transporte?.cnpjTransportadora, "cnpj");
+  checkDocumento(
+    report,
+    "transporte.cnpjTransportadora",
+    d.transporte?.cnpjTransportadora,
+    "cnpj",
+  );
 
   if (d.itens.length === 0) {
     report("itens", "erro", "Nenhum item foi extraído");
@@ -166,10 +181,20 @@ export function validateDanfe(d: Danfe, today = new Date()): Issue[] {
 
   d.itens.forEach((item, i) => {
     const campo = `itens[${i}]`;
-    if (item.quantidade != null && item.valorUnitario != null && item.valorTotal != null) {
+    if (
+      item.quantidade != null &&
+      item.valorUnitario != null &&
+      item.valorTotal != null
+    ) {
       const esperado = item.quantidade * item.valorUnitario;
       // tolerância proporcional: valores unitários costumam ter mais casas decimais
-      if (differs(esperado, item.valorTotal, Math.max(MONEY_TOLERANCE, item.valorTotal * 0.001))) {
+      if (
+        differs(
+          esperado,
+          item.valorTotal,
+          Math.max(MONEY_TOLERANCE, item.valorTotal * 0.001),
+        )
+      ) {
         report(
           `${campo}.valorTotal`,
           "aviso",
@@ -188,7 +213,11 @@ export function validateDanfe(d: Danfe, today = new Date()): Issue[] {
   const t = d.totais;
   if (t) {
     const somaItens = sum(d.itens.map((i) => i.valorTotal));
-    if (d.itens.length > 0 && t.valorProdutos != null && differs(somaItens, t.valorProdutos)) {
+    if (
+      d.itens.length > 0 &&
+      t.valorProdutos != null &&
+      differs(somaItens, t.valorProdutos)
+    ) {
       report(
         "totais.valorProdutos",
         "erro",
@@ -198,7 +227,13 @@ export function validateDanfe(d: Danfe, today = new Date()): Issue[] {
     if (t.valorProdutos != null && t.valorTotalNota != null) {
       const calculado =
         t.valorProdutos +
-        sum([t.valorFrete, t.valorSeguro, t.valorOutrasDespesas, t.valorIpi, t.valorIcmsSt]) -
+        sum([
+          t.valorFrete,
+          t.valorSeguro,
+          t.valorOutrasDespesas,
+          t.valorIpi,
+          t.valorIcmsSt,
+        ]) -
         (t.valorDesconto ?? 0);
       if (differs(calculado, t.valorTotalNota)) {
         report(
@@ -244,19 +279,39 @@ export function validateCte(c: Cte, today = new Date()): Issue[] {
   c.documentosOriginarios.forEach((chave, i) => {
     if (!chave) return;
     if (!isValidChaveAcesso(chave)) {
-      report(`documentosOriginarios[${i}]`, "erro", "Chave da NF-e transportada é inválida");
+      report(
+        `documentosOriginarios[${i}]`,
+        "erro",
+        "Chave da NF-e transportada é inválida",
+      );
     } else if (parseChaveAcesso(chave)!.modelo !== "55") {
-      report(`documentosOriginarios[${i}]`, "aviso", "Documento originário não é uma NF-e");
+      report(
+        `documentosOriginarios[${i}]`,
+        "aviso",
+        "Documento originário não é uma NF-e",
+      );
     }
   });
 
   if (c.documentosOriginarios.length === 0) {
-    report("documentosOriginarios", "aviso", "Nenhuma NF-e transportada foi identificada");
+    report(
+      "documentosOriginarios",
+      "aviso",
+      "Nenhuma NF-e transportada foi identificada",
+    );
   }
 
   const v = c.valores;
-  if (v?.valorReceber != null && v.valorPrestacao != null && v.valorReceber > v.valorPrestacao + MONEY_TOLERANCE) {
-    report("valores.valorReceber", "aviso", "Valor a receber maior que o valor da prestação");
+  if (
+    v?.valorReceber != null &&
+    v.valorPrestacao != null &&
+    v.valorReceber > v.valorPrestacao + MONEY_TOLERANCE
+  ) {
+    report(
+      "valores.valorReceber",
+      "aviso",
+      "Valor a receber maior que o valor da prestação",
+    );
   }
 
   return issues;

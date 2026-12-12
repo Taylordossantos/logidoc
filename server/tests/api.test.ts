@@ -8,7 +8,8 @@ import { MockProvider } from "../src/ai/mock.js";
 import type { AiProvider } from "../src/ai/types.js";
 
 const DATABASE_URL =
-  process.env.TEST_DATABASE_URL ?? "postgres://postgres:postgres@localhost:5432/logidoc_test";
+  process.env.TEST_DATABASE_URL ??
+  "postgres://postgres:postgres@localhost:5432/logidoc_test";
 
 const PDF = Buffer.from("%PDF-1.4\n% documento de teste\n");
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
@@ -28,10 +29,13 @@ afterAll(async () => {
   await db.end();
 });
 
-const appWith = (provider: AiProvider = new MockProvider()) => createApp({ db, provider, maxUploadMb: 1 });
+const appWith = (provider: AiProvider = new MockProvider()) =>
+  createApp({ db, provider, maxUploadMb: 1 });
 
 async function uploadSample(name: string, app = appWith()) {
-  const res = await request(app).post("/api/documents").attach("file", PDF, `${name}.pdf`);
+  const res = await request(app)
+    .post("/api/documents")
+    .attach("file", PDF, `${name}.pdf`);
   expect(res.status).toBe(201);
   return res.body;
 }
@@ -64,7 +68,9 @@ describe("POST /api/documents", () => {
   });
 
   it("corrige acentos no nome do arquivo", async () => {
-    const res = await request(appWith()).post("/api/documents").attach("file", PDF, "Nota_Março.pdf");
+    const res = await request(appWith())
+      .post("/api/documents")
+      .attach("file", PDF, "Nota_Março.pdf");
     expect(res.body.fileName).toBe("Nota_Março.pdf");
   });
 
@@ -83,7 +89,9 @@ describe("POST /api/documents", () => {
 
   it("rejeita arquivo acima do limite", async () => {
     const big = Buffer.concat([PDF, Buffer.alloc(1.5 * 1024 * 1024)]);
-    const res = await request(appWith()).post("/api/documents").attach("file", big, "grande.pdf");
+    const res = await request(appWith())
+      .post("/api/documents")
+      .attach("file", big, "grande.pdf");
     expect(res.status).toBe(413);
   });
 
@@ -94,13 +102,22 @@ describe("POST /api/documents", () => {
         throw new Error("quota excedida");
       },
     };
-    const res = await request(appWith(failing)).post("/api/documents").attach("file", PDF, "x.pdf");
+    const res = await request(appWith(failing))
+      .post("/api/documents")
+      .attach("file", PDF, "x.pdf");
     expect(res.status).toBe(201);
-    expect(res.body).toMatchObject({ status: "erro", error: "Falha na IA: quota excedida" });
+    expect(res.body).toMatchObject({
+      status: "erro",
+      error: "Falha na IA: quota excedida",
+    });
 
     const detail = await request(appWith()).get(`/api/documents/${res.body.id}`);
     expect(detail.body.extractions).toEqual([
-      expect.objectContaining({ provider: "falha", success: false, error: "quota excedida" }),
+      expect.objectContaining({
+        provider: "falha",
+        success: false,
+        error: "quota excedida",
+      }),
     ]);
   });
 
@@ -109,7 +126,9 @@ describe("POST /api/documents", () => {
       name: "lixo",
       extract: async () => ({ output: { tipoDocumento: "boleto" }, model: "x" }),
     };
-    const res = await request(appWith(garbage)).post("/api/documents").attach("file", PDF, "x.pdf");
+    const res = await request(appWith(garbage))
+      .post("/api/documents")
+      .attach("file", PDF, "x.pdf");
     expect(res.body).toMatchObject({ status: "erro" });
     expect(res.body.error).toMatch(/formato esperado/);
   });
@@ -119,9 +138,16 @@ describe("POST /api/documents", () => {
     sample.danfe.numero = "48231";
     const provider: AiProvider = {
       name: "fake",
-      extract: async () => ({ output: sample, model: "fake", inputTokens: 10, outputTokens: 5 }),
+      extract: async () => ({
+        output: sample,
+        model: "fake",
+        inputTokens: 10,
+        outputTokens: 5,
+      }),
     };
-    const res = await request(appWith(provider)).post("/api/documents").attach("file", PDF, "x.pdf");
+    const res = await request(appWith(provider))
+      .post("/api/documents")
+      .attach("file", PDF, "x.pdf");
     expect(res.body.status).toBe("revisar");
     expect(res.body.issues).toContainEqual(expect.objectContaining({ campo: "numero" }));
   });
@@ -188,9 +214,13 @@ describe("revisão humana", () => {
     const sample = JSON.parse(readFileSync("samples/danfe-01.json", "utf8"));
     const wrong = structuredClone(sample);
     wrong.danfe.numero = "48231";
-    const provider: AiProvider = { name: "fake", extract: async () => ({ output: wrong, model: "f" }) };
-    const doc = (await request(appWith(provider)).post("/api/documents").attach("file", PDF, "x.pdf"))
-      .body;
+    const provider: AiProvider = {
+      name: "fake",
+      extract: async () => ({ output: wrong, model: "f" }),
+    };
+    const doc = (
+      await request(appWith(provider)).post("/api/documents").attach("file", PDF, "x.pdf")
+    ).body;
     expect(doc.status).toBe("revisar");
 
     const res = await request(appWith())
@@ -225,7 +255,9 @@ describe("revisão humana", () => {
     const detail = await request(appWith()).get(`/api/documents/${doc.id}`);
     expect(detail.body.extractions).toHaveLength(2);
 
-    expect((await request(appWith()).delete(`/api/documents/${doc.id}`)).status).toBe(204);
+    expect((await request(appWith()).delete(`/api/documents/${doc.id}`)).status).toBe(
+      204,
+    );
     expect((await request(appWith()).get(`/api/documents/${doc.id}`)).status).toBe(404);
   });
 });

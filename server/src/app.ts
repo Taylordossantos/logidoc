@@ -7,7 +7,11 @@ import type { AiProvider } from "./ai/types.js";
 import type { Db } from "./db/pool.js";
 import { createDocumentRepository } from "./documents/repository.js";
 import { documentRoutes } from "./documents/routes.js";
-import { createDocumentService, InvalidInputError, NotFoundError } from "./documents/service.js";
+import {
+  createDocumentService,
+  InvalidInputError,
+  NotFoundError,
+} from "./documents/service.js";
 
 export interface AppDeps {
   db: Db;
@@ -38,7 +42,9 @@ export function createApp({ db, provider, maxUploadMb = 10, webDist }: AppDeps) 
   if (webDist && existsSync(webDist)) {
     app.use(express.static(webDist, { maxAge: "1h", index: false }));
     // SPA: qualquer rota que não seja da API devolve o index.html
-    app.get(/^(?!\/api).*/, (_req, res) => res.sendFile(path.join(webDist, "index.html")));
+    app.get(/^(?!\/api).*/, (_req, res) =>
+      res.sendFile(path.join(webDist, "index.html")),
+    );
   }
 
   app.use(errorHandler);
@@ -49,13 +55,18 @@ const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   if (err instanceof ZodError) {
     res.status(400).json({ error: "Requisição inválida", details: err.issues });
   } else if (err instanceof InvalidInputError) {
-    res.status(err.details ? 422 : 400).json({ error: err.message, details: err.details });
+    res
+      .status(err.details ? 422 : 400)
+      .json({ error: err.message, details: err.details });
   } else if (err instanceof NotFoundError) {
     res.status(404).json({ error: err.message });
   } else if (err instanceof multer.MulterError) {
     const status = err.code === "LIMIT_FILE_SIZE" ? 413 : 400;
     res.status(status).json({
-      error: err.code === "LIMIT_FILE_SIZE" ? "Arquivo maior que o limite permitido" : err.message,
+      error:
+        err.code === "LIMIT_FILE_SIZE"
+          ? "Arquivo maior que o limite permitido"
+          : err.message,
     });
   } else if (err?.type === "entity.parse.failed") {
     res.status(400).json({ error: "JSON inválido no corpo da requisição" });

@@ -38,7 +38,9 @@ export function parseDate(value: unknown): unknown {
 
 /** Mantém só dígitos e letras (CNPJ, CPF, chave, NCM...). */
 function parseCode(value: unknown): unknown {
-  return typeof value === "string" ? value.replace(/[^0-9a-zA-Z]/g, "").toUpperCase() : value;
+  return typeof value === "string"
+    ? value.replace(/[^0-9a-zA-Z]/g, "").toUpperCase()
+    : value;
 }
 
 const money = (description: string) =>
@@ -47,7 +49,13 @@ const quantity = (description: string) =>
   z.preprocess(parseMoney, z.number().nullish()).describe(description);
 const date = (description: string) =>
   z
-    .preprocess(parseDate, z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullish())
+    .preprocess(
+      parseDate,
+      z
+        .string()
+        .regex(/^\d{4}-\d{2}-\d{2}$/)
+        .nullish(),
+    )
     .describe(`${description} (formato AAAA-MM-DD)`);
 const code = (description: string) =>
   z.preprocess(parseCode, z.string().nullish()).describe(description);

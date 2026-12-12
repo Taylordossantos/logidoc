@@ -45,7 +45,10 @@ export function isValidCpf(input: string): boolean {
   const cpf = onlyDigits(input);
   if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
   const calc = (len: number) => {
-    const sum = [...cpf.slice(0, len)].reduce((acc, c, i) => acc + Number(c) * (len + 1 - i), 0);
+    const sum = [...cpf.slice(0, len)].reduce(
+      (acc, c, i) => acc + Number(c) * (len + 1 - i),
+      0,
+    );
     const rest = (sum * 10) % 11;
     return rest === 10 ? 0 : rest;
   };
@@ -111,8 +114,31 @@ export function isValidChaveAcesso(input: string): boolean {
 
 /** Códigos IBGE das UFs, usados nas duas primeiras posições da chave. */
 export const UF_IBGE: Record<string, string> = {
-  "11": "RO", "12": "AC", "13": "AM", "14": "RR", "15": "PA", "16": "AP", "17": "TO",
-  "21": "MA", "22": "PI", "23": "CE", "24": "RN", "25": "PB", "26": "PE", "27": "AL",
-  "28": "SE", "29": "BA", "31": "MG", "32": "ES", "33": "RJ", "35": "SP", "41": "PR",
-  "42": "SC", "43": "RS", "50": "MS", "51": "MT", "52": "GO", "53": "DF",
+  "11": "RO",
+  "12": "AC",
+  "13": "AM",
+  "14": "RR",
+  "15": "PA",
+  "16": "AP",
+  "17": "TO",
+  "21": "MA",
+  "22": "PI",
+  "23": "CE",
+  "24": "RN",
+  "25": "PB",
+  "26": "PE",
+  "27": "AL",
+  "28": "SE",
+  "29": "BA",
+  "31": "MG",
+  "32": "ES",
+  "33": "RJ",
+  "35": "SP",
+  "41": "PR",
+  "42": "SC",
+  "43": "RS",
+  "50": "MS",
+  "51": "MT",
+  "52": "GO",
+  "53": "DF",
 };

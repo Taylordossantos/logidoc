@@ -1,7 +1,12 @@
 import { GoogleGenAI, ApiError } from "@google/genai";
 import { extractionJsonSchema } from "../extraction/schemas.js";
 import { SYSTEM_PROMPT, USER_PROMPT } from "./prompt.js";
-import { AiProviderError, type AiProvider, type DocumentInput, type ProviderResult } from "./types.js";
+import {
+  AiProviderError,
+  type AiProvider,
+  type DocumentInput,
+  type ProviderResult,
+} from "./types.js";
 
 export interface GeminiOptions {
   apiKey: string;
@@ -41,7 +46,12 @@ export class GeminiProvider implements AiProvider {
         {
           role: "user",
           parts: [
-            { inlineData: { mimeType: input.mimeType, data: input.buffer.toString("base64") } },
+            {
+              inlineData: {
+                mimeType: input.mimeType,
+                data: input.buffer.toString("base64"),
+              },
+            },
             { text: USER_PROMPT },
           ],
         },
@@ -78,9 +88,15 @@ function toProviderError(err: unknown): AiProviderError {
   if (err instanceof AiProviderError) return err;
   if (err instanceof ApiError) {
     const retryable = err.status === 429 || err.status >= 500;
-    return new AiProviderError(`Gemini respondeu ${err.status}: ${err.message}`, retryable);
+    return new AiProviderError(
+      `Gemini respondeu ${err.status}: ${err.message}`,
+      retryable,
+    );
   }
-  if (err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError")) {
+  if (
+    err instanceof Error &&
+    (err.name === "TimeoutError" || err.name === "AbortError")
+  ) {
     return new AiProviderError("Tempo limite excedido ao chamar o Gemini", true);
   }
   return new AiProviderError(err instanceof Error ? err.message : String(err));

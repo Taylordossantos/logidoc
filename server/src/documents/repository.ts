@@ -68,7 +68,13 @@ export function createDocumentRepository(db: Db) {
 
     async saveResult(
       id: string,
-      result: { status: Status; docType?: DocType | null; data?: unknown; issues?: Issue[]; error?: string | null },
+      result: {
+        status: Status;
+        docType?: DocType | null;
+        data?: unknown;
+        issues?: Issue[];
+        error?: string | null;
+      },
     ) {
       const { rows } = await db.query<DocumentRow>(
         `UPDATE documents SET
@@ -93,12 +99,19 @@ export function createDocumentRepository(db: Db) {
     },
 
     async findById(id: string) {
-      const { rows } = await db.query<DocumentRow>(`SELECT ${COLUMNS} FROM documents WHERE id = $1`, [id]);
+      const { rows } = await db.query<DocumentRow>(
+        `SELECT ${COLUMNS} FROM documents WHERE id = $1`,
+        [id],
+      );
       return rows[0] ?? null;
     },
 
     async findFile(id: string) {
-      const { rows } = await db.query<{ fileName: string; mimeType: string; data: Buffer }>(
+      const { rows } = await db.query<{
+        fileName: string;
+        mimeType: string;
+        data: Buffer;
+      }>(
         `SELECT file_name AS "fileName", mime_type AS "mimeType", file_data AS data
          FROM documents WHERE id = $1`,
         [id],
@@ -106,7 +119,12 @@ export function createDocumentRepository(db: Db) {
       return rows[0] ?? null;
     },
 
-    async list(filters: { status?: Status; docType?: DocType; limit: number; offset: number }) {
+    async list(filters: {
+      status?: Status;
+      docType?: DocType;
+      limit: number;
+      offset: number;
+    }) {
       const where: string[] = [];
       const params: unknown[] = [];
       if (filters.status) where.push(`status = $${params.push(filters.status)}`);
@@ -164,7 +182,9 @@ export function createDocumentRepository(db: Db) {
       ]);
       const a = ai.rows[0]!;
       return {
-        documentos: Object.fromEntries(byStatus.rows.map((r) => [r.status, Number(r.count)])),
+        documentos: Object.fromEntries(
+          byStatus.rows.map((r) => [r.status, Number(r.count)]),
+        ),
         ia: {
           chamadas: Number(a.calls),
           falhas: Number(a.failures),

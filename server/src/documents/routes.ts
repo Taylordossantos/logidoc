@@ -63,7 +63,10 @@ export function documentRoutes(deps: {
     if (!file) throw new NotFoundError();
     res
       .type(file.mimeType)
-      .set("Content-Disposition", `inline; filename*=UTF-8''${encodeURIComponent(file.fileName)}`)
+      .set(
+        "Content-Disposition",
+        `inline; filename*=UTF-8''${encodeURIComponent(file.fileName)}`,
+      )
       .set("X-Content-Type-Options", "nosniff")
       .send(file.data);
   });
