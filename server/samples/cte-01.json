@@ -1,0 +1,59 @@
+{
+  "tipoDocumento": "cte",
+  "danfe": null,
+  "cte": {
+    "chaveAcesso": "31261131772045000108570010000077311551029384",
+    "numero": "7731",
+    "serie": "1",
+    "dataEmissao": "2026-11-18",
+    "cfop": "5352",
+    "modal": "Rodoviário",
+    "emitente": {
+      "razaoSocial": "Rodocafé Transportes Ltda (fictícia)",
+      "cnpj": "31772045000108",
+      "inscricaoEstadual": "7090011220044",
+      "municipio": "Varginha",
+      "uf": "MG"
+    },
+    "remetente": {
+      "nome": "Cooperativa Cafeeira Vale Verde Ltda (fictícia)",
+      "cpfCnpj": "42731580000137",
+      "municipio": "Varginha",
+      "uf": "MG"
+    },
+    "destinatario": {
+      "nome": "Armazém Geral Serra Azul S.A. (fictício)",
+      "cpfCnpj": "19384627000111",
+      "municipio": "Três Pontas",
+      "uf": "MG"
+    },
+    "tomador": {
+      "nome": "Cooperativa Cafeeira Vale Verde Ltda (fictícia)",
+      "cpfCnpj": "42731580000137",
+      "municipio": "Varginha",
+      "uf": "MG"
+    },
+    "inicioPrestacao": {
+      "municipio": "Varginha",
+      "uf": "MG"
+    },
+    "fimPrestacao": {
+      "municipio": "Três Pontas",
+      "uf": "MG"
+    },
+    "valores": {
+      "valorPrestacao": 4800,
+      "valorReceber": 4800,
+      "valorCarga": 722040,
+      "valorIcms": 576
+    },
+    "carga": {
+      "produtoPredominante": "Café cru em grãos",
+      "pesoBruto": 24200,
+      "quantidadeVolumes": 400
+    },
+    "documentosOriginarios": [
+      "31261142731580000137550010000482131703152640"
+    ]
+  }
+}

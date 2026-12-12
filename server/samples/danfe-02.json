@@ -1,0 +1,76 @@
+{
+  "tipoDocumento": "danfe",
+  "danfe": {
+    "chaveAcesso": "35261108551239000161550030000019071204817361",
+    "numero": "1907",
+    "serie": "3",
+    "dataEmissao": "2026-11-25",
+    "naturezaOperacao": "Venda de mercadoria",
+    "emitente": {
+      "razaoSocial": "Torrefação Grão Paulista Ltda (fictícia)",
+      "cnpj": "08551239000161",
+      "inscricaoEstadual": "111222333444",
+      "municipio": "Campinas",
+      "uf": "SP"
+    },
+    "destinatario": {
+      "nome": "Mariana Souza Lima",
+      "cpfCnpj": "52998224725",
+      "municipio": "Varginha",
+      "uf": "MG"
+    },
+    "itens": [
+      {
+        "codigo": "TOR-500",
+        "descricao": "Café torrado e moído tradicional 500 g",
+        "ncm": "09012100",
+        "cfop": "6102",
+        "unidade": "UN",
+        "quantidade": 24,
+        "valorUnitario": 21.9,
+        "valorTotal": 525.6
+      },
+      {
+        "codigo": "TOR-GR-1K",
+        "descricao": "Café torrado em grãos especial 1 kg",
+        "ncm": "09012100",
+        "cfop": "6102",
+        "unidade": "UN",
+        "quantidade": 6,
+        "valorUnitario": 74.5,
+        "valorTotal": 447
+      },
+      {
+        "codigo": "FIL-103",
+        "descricao": "Filtro de papel 103 - caixa com 30",
+        "ncm": "48239099",
+        "cfop": "6102",
+        "unidade": "CX",
+        "quantidade": 10,
+        "valorUnitario": 6.35,
+        "valorTotal": 63.5
+      }
+    ],
+    "totais": {
+      "valorProdutos": 1036.1,
+      "valorFrete": 38,
+      "valorSeguro": null,
+      "valorDesconto": 51.81,
+      "valorOutrasDespesas": null,
+      "valorIpi": null,
+      "valorIcmsSt": null,
+      "valorIcms": 124.33,
+      "valorTotalNota": 1022.29
+    },
+    "transporte": {
+      "modalidadeFrete": "1 - Por conta do destinatário",
+      "transportadora": null,
+      "cnpjTransportadora": null,
+      "placa": null,
+      "quantidadeVolumes": 2,
+      "pesoBruto": 21.8,
+      "pesoLiquido": 20.4
+    }
+  },
+  "cte": null
+}

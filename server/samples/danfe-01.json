@@ -1,0 +1,66 @@
+{
+  "tipoDocumento": "danfe",
+  "danfe": {
+    "chaveAcesso": "31261142731580000137550010000482131703152640",
+    "numero": "48213",
+    "serie": "1",
+    "dataEmissao": "2026-11-18",
+    "naturezaOperacao": "Venda de produção do estabelecimento",
+    "emitente": {
+      "razaoSocial": "Cooperativa Cafeeira Vale Verde Ltda (fictícia)",
+      "cnpj": "42731580000137",
+      "inscricaoEstadual": "7091234560081",
+      "municipio": "Varginha",
+      "uf": "MG"
+    },
+    "destinatario": {
+      "nome": "Armazém Geral Serra Azul S.A. (fictício)",
+      "cpfCnpj": "19384627000111",
+      "municipio": "Três Pontas",
+      "uf": "MG"
+    },
+    "itens": [
+      {
+        "codigo": "CAF-AR-60",
+        "descricao": "Café cru em grãos arábica tipo 6 - saca 60 kg",
+        "ncm": "09011110",
+        "cfop": "5101",
+        "unidade": "SC",
+        "quantidade": 320,
+        "valorUnitario": 1850,
+        "valorTotal": 592000
+      },
+      {
+        "codigo": "CAF-AR-BB",
+        "descricao": "Café cru em grãos arábica bica corrida - saca 60 kg",
+        "ncm": "09011110",
+        "cfop": "5101",
+        "unidade": "SC",
+        "quantidade": 80,
+        "valorUnitario": 1625.5,
+        "valorTotal": 130040
+      }
+    ],
+    "totais": {
+      "valorProdutos": 722040,
+      "valorFrete": 4800,
+      "valorSeguro": null,
+      "valorDesconto": 0,
+      "valorOutrasDespesas": null,
+      "valorIpi": null,
+      "valorIcmsSt": null,
+      "valorIcms": 0,
+      "valorTotalNota": 726840
+    },
+    "transporte": {
+      "modalidadeFrete": "0 - Por conta do emitente",
+      "transportadora": "Rodocafé Transportes Ltda (fictícia)",
+      "cnpjTransportadora": "31772045000108",
+      "placa": "RTA4C21",
+      "quantidadeVolumes": 400,
+      "pesoBruto": 24200,
+      "pesoLiquido": 24000
+    }
+  },
+  "cte": null
+}
